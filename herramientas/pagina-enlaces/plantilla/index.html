@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!--
+  PLANTILLA DE PÁGINA DE ENLACES (GitHub Pages)
+  Busca y reemplaza estos marcadores por tus datos:
+    TU_USUARIO              tu usuario de GitHub (la página queda en TU_USUARIO.github.io)
+                            y de tus redes; si es distinto en alguna red, cámbialo en ese enlace
+    TU_NOMBRE               tu nombre (solo lo leen los buscadores)
+    TU_FRASE                la frase debajo de tu usuario
+    TU_DESCRIPCION_DE_LA_FOTO  qué se ve en tu foto de perfil (para lectores de pantalla)
+    TU_ID_DE_SPOTIFY        de open.spotify.com/user/ESTE_ID
+    TU_USUARIO_DE_FACEBOOK / TU_USUARIO_DE_PINTEREST
+    ID_CANCION_1..3         de open.spotify.com/track/ESTE_ID
+  Archivos que debes poner tú (ver README): avatar.png, apple-touch-icon.png, preview.png,
+  qr.png e ig-1.jpg ... ig-5.jpg. Borra el bloque <div class="item ..."> de la red que no uses.
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@TU_USUARIO</title>
+<meta name="description" content="TU_FRASE">
+<link rel="canonical" href="https://TU_USUARIO.github.io/">
+<link rel="icon" href="avatar.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1b1b1b">
+<!-- Vista previa al compartir el enlace (WhatsApp, Instagram, Facebook, X) -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="@TU_USUARIO">
+<meta property="og:description" content="TU_FRASE">
+<meta property="og:url" content="https://TU_USUARIO.github.io/">
+<meta property="og:image" content="https://TU_USUARIO.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="avatar.png">
+<meta name="author" content="TU_NOMBRE">
+<!-- Datos para buscadores: relacionan esta página con mis perfiles -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ProfilePage",
+ "url": "https://TU_USUARIO.github.io/",
+ "mainEntity": {
+  "@type": "Person",
+  "name": "TU_NOMBRE",
+  "alternateName": "TU_USUARIO",
+  "url": "https://TU_USUARIO.github.io/",
+  "image": "https://TU_USUARIO.github.io/avatar.png",
+  "description": "TU_FRASE",
+  "sameAs": [
+   "https://github.com/TU_USUARIO",
+   "https://www.instagram.com/TU_USUARIO",
+   "https://www.tiktok.com/@TU_USUARIO",
+   "https://open.spotify.com/user/TU_ID_DE_SPOTIFY",
+   "https://www.pinterest.com/TU_USUARIO_DE_PINTEREST/",
+   "https://www.facebook.com/TU_USUARIO_DE_FACEBOOK"
+  ]
+ }
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{background:#141414}
+body{min-height:100vh;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 16px 48px}
+.icon{width:1em;height:1em;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Fondo: la foto de perfil muy desenfocada */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#141414}
+.bg::before{content:"";position:absolute;inset:-25%;background:url(avatar.png) center/cover no-repeat;filter:blur(70px) saturate(1.4);opacity:.55}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.15) 0%,rgba(20,20,20,.55) 45%,rgba(20,20,20,.9) 100%)}
+
+main{width:100%;max-width:580px;text-align:center}
+.top{display:flex;justify-content:space-between;margin-bottom:4px}
+.icon-btn{width:52px;height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35);color:#fff;font-size:24px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);transition:background .15s,transform .1s}
+.icon-btn:hover{background:rgba(0,0,0,.55)}
+.icon-btn:active{transform:scale(.94)}
+
+/* Foto: al tocarla, lanza un golpe */
+.avatar-btn{position:relative;display:block;margin:0 auto;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;background:#fff;display:block}
+.pow{position:absolute;left:82%;top:-8px;font-weight:900;font-size:22px;color:#ff4d4d;text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.6);pointer-events:none;opacity:0;white-space:nowrap}
+.avatar-btn.punch .avatar{animation:punch .55s cubic-bezier(.3,1.6,.5,1)}
+.avatar-btn.punch .pow{animation:pow .75s ease-out}
+@keyframes punch{0%{transform:none}20%{transform:translateX(-6px) rotate(-8deg) scale(.95)}45%{transform:translateX(10px) rotate(7deg) scale(1.08)}70%{transform:translateX(-3px) rotate(-2deg)}100%{transform:none}}
+@keyframes pow{0%{opacity:0;transform:scale(.4) rotate(-12deg)}30%{opacity:1;transform:scale(1.15) rotate(-8deg)}100%{opacity:0;transform:translateY(-20px) rotate(-8deg)}}
+
+h1{font-size:28px;margin:18px 0 6px;letter-spacing:-.01em}
+.bio{font-size:17px;color:#eaeaea;margin-bottom:32px}
+
+.links{display:flex;flex-direction:column;gap:14px}
+.item{position:relative;background:#000;border-radius:18px;transition:transform .15s}
+.item:hover{transform:translateY(-2px)}
+.item:active{transform:scale(.98)}
+.item > a{position:relative;display:flex;align-items:center;justify-content:center;min-height:68px;padding:12px 56px;color:#f5f5f5;text-decoration:none;border-radius:18px;outline-offset:3px}
+.item > a > .icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:30px}
+.label{display:flex;flex-direction:column;align-items:center;gap:2px}
+.label strong{font-size:18px;font-weight:650}
+.label small{font-size:14px;color:#b5b5b5;display:inline-flex;align-items:center;gap:5px}
+.label small .icon{font-size:15px}
+.more{position:absolute;right:8px;top:34px;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#cfcfcf;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.more:hover{background:#1c1c1c;color:#fff}
+
+/* Tarjeta destacada de las librerías */
+.featured{background:linear-gradient(135deg,#1d1d1d,#000 60%);border:1px solid #2c2c2c}
+.featured .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ff6b6b}
+
+/* Tarjeta de Instagram con fotos */
+.card > a{flex-direction:column;padding:18px 18px 20px;gap:14px}
+.card .more{top:auto;bottom:22px;transform:none}
+.grid{width:100%;display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:7/4;border-radius:12px;overflow:hidden;background:#111}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid img:first-child{grid-row:span 2}
+.follow{display:inline-block;margin-top:10px;padding:10px 22px;border-radius:999px;background:#1f1f1f;font-weight:600;font-size:16px}
+
+/* Tarjeta de Spotify con canciones */
+.card-body{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 18px 20px}
+.music iframe{width:100%;height:80px;border:0;border-radius:12px;display:block;background:#121212}
+.music .follow{margin-top:4px;color:#f5f5f5;text-decoration:none}
+.music .follow:hover{background:#2a2a2a}
+
+footer{margin-top:40px;font-size:12px;color:#8a8a8a}
+
+/* Entrada: la foto aparece y los botones suben uno por uno */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes appear{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.avatar-btn{animation:appear .5s cubic-bezier(.2,.9,.3,1.2) backwards}
+h1{animation:rise .45s ease .08s backwards}
+.bio{animation:rise .45s ease .14s backwards}
+.item{animation:rise .45s ease backwards;animation-delay:calc(.2s + var(--i,0) * .06s)}
+
+/* QR para compartir en persona */
+dialog{margin:auto;border:0;border-radius:24px;padding:24px;background:#fff;color:#111;max-width:340px;width:calc(100% - 40px);text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+dialog img{width:100%;height:auto;display:block;border-radius:12px}
+dialog h2{font-size:20px;margin-bottom:4px}
+dialog p{color:#555;font-size:14px;margin-bottom:16px}
+.dialog-actions{display:flex;gap:10px;margin-top:16px}
+.dialog-actions a,.dialog-actions button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.dialog-actions a{background:#111;color:#fff}
+.dialog-actions button{background:#eee;color:#111}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none !important}
+
+/* Si el celular tiene "Reducir movimiento", nada se mueve */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<!-- Íconos de Tabler Icons (MIT, https://tabler.io/icons) incluidos en la página para que carguen al instante -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /> <path d="M17 7v.01" /></symbol>
+<symbol id="i-spotify" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M8 11.973c2.5 -1.473 5.5 -.973 7.5 .527" /> <path d="M9 15c1.5 -1 4 -1 5 .5" /> <path d="M7 9c2 -1 6 -2 10 .5" /></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917" /></symbol>
+<symbol id="i-pinterest" viewBox="0 0 24 24"><path d="M8 20l4 -9" /> <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75 -1.554 3.75 -4a5 5 0 1 0 -9.7 1.7" /> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M8 9h-1a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-8a2 2 0 0 0 -2 -2h-1" /> <path d="M12 14v-11" /> <path d="M9 6l3 -3l3 3" /></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4" /> <path d="M17 8l4 4l-4 4" /> <path d="M14 4l-4 16" /></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /> <path d="M7 17l0 .01" /> <path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /> <path d="M7 7l0 .01" /> <path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /> <path d="M17 7l0 .01" /> <path d="M14 14l3 0" /> <path d="M20 14l0 .01" /> <path d="M14 14l0 3" /> <path d="M14 20l3 0" /> <path d="M17 17l3 0" /> <path d="M20 17l0 3" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /> <path d="M7 11l5 5l5 -5" /> <path d="M12 4l0 12" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></symbol>
+</svg>
+<div class="bg" aria-hidden="true"></div>
+<main>
+  <div class="top">
+    <button class="icon-btn" type="button" id="open-qr" aria-label="Mostrar el código QR de esta página" data-goatcounter-click="qr"><svg class="icon"><use href="#i-qr"/></svg></button>
+    <button class="icon-btn" type="button" data-share="https://TU_USUARIO.github.io/" data-title="@TU_USUARIO" aria-label="Compartir esta página" data-goatcounter-click="compartir-pagina"><svg class="icon"><use href="#i-share"/></svg></button>
+  </div>
+
+  <button class="avatar-btn" type="button" id="avatar" aria-label="Tocar la foto de perfil">
+    <img class="avatar" src="avatar.png" alt="Foto de perfil de TU_USUARIO: TU_DESCRIPCION_DE_LA_FOTO" width="112" height="112">
+    <span class="pow" aria-hidden="true">¡PUM!</span>
+  </button>
+  <h1>@TU_USUARIO</h1>
+  <p class="bio">TU_FRASE</p>
+
+  <nav class="links" aria-label="Mis redes">
+    <div class="item card" style="--i:1">
+      <a href="https://www.instagram.com/TU_USUARIO" rel="me" data-goatcounter-click="instagram">
+        <!-- Fotos: ig-1.jpg es la grande (600x800); ig-2 a ig-5 son cuadradas (400x400) -->
+        <div class="grid">
+          <img src="ig-1.jpg" alt="" width="600" height="800"><img src="ig-2.jpg" alt="" width="400" height="400"><img src="ig-3.jpg" alt="" width="400" height="400"><img src="ig-4.jpg" alt="" width="400" height="400"><img src="ig-5.jpg" alt="" width="400" height="400">
+        </div>
+        <span class="label"><strong>Instagram</strong><small><svg class="icon"><use href="#i-instagram"/></svg>TU_USUARIO</small></span>
+        <span class="follow">Seguir en Instagram</span>
+      </a>
+      <button class="more" type="button" data-share="https://www.instagram.com/TU_USUARIO" data-title="Instagram de TU_USUARIO" aria-label="Compartir Instagram"><svg class="icon"><use href="#i-dots"/></svg></button>
+    </div>
+
+    <div class="item card music" style="--i:2">
+      <div class="card-body">
+        <span class="label"><strong>En repeat</strong><small><svg class="icon"><use href="#i-spotify"/></svg>Lo que estoy escuchando</small></span>
+        <iframe title="Canción 1 en Spotify" src="https://open.spotify.com/embed/track/ID_CANCION_1?utm_source=generator&amp;theme=0" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <iframe title="Canción 2 en Spotify" src="https://open.spotify.com/embed/track/ID_CANCION_2?utm_source=generator&amp;theme=0" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <iframe title="Canción 3 en Spotify" src="https://open.spotify.com/embed/track/ID_CANCION_3?utm_source=generator&amp;theme=0" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <a class="follow" href="https://open.spotify.com/user/TU_ID_DE_SPOTIFY" rel="me" data-goatcounter-click="spotify">Mi perfil de Spotify</a>
+      </div>
+      <button class="more" type="button" data-share="https://open.spotify.com/user/TU_ID_DE_SPOTIFY" data-title="Spotify de TU_USUARIO" aria-label="Compartir Spotify"><svg class="icon"><use href="#i-dots"/></svg></button>
+    </div>
+
+    <div class="item" style="--i:3">
+      <a href="https://www.tiktok.com/@TU_USUARIO" rel="me" data-goatcounter-click="tiktok"><svg class="icon"><use href="#i-tiktok"/></svg><span class="label"><strong>TikTok</strong><small><svg class="icon"><use href="#i-tiktok"/></svg>TU_USUARIO</small></span></a>
+      <button class="more" type="button" data-share="https://www.tiktok.com/@TU_USUARIO" data-title="TikTok de TU_USUARIO" aria-label="Compartir TikTok"><svg class="icon"><use href="#i-dots"/></svg></button>
+    </div>
+
+    <div class="item" style="--i:4">
+      <a href="https://www.pinterest.com/TU_USUARIO_DE_PINTEREST/" rel="me" data-goatcounter-click="pinterest"><svg class="icon"><use href="#i-pinterest"/></svg><span class="label"><strong>Pinterest</strong></span></a>
+      <button class="more" type="button" data-share="https://www.pinterest.com/TU_USUARIO_DE_PINTEREST/" data-title="Pinterest de TU_USUARIO" aria-label="Compartir Pinterest"><svg class="icon"><use href="#i-dots"/></svg></button>
+    </div>
+
+    <div class="item" style="--i:5">
+      <a href="https://www.facebook.com/TU_USUARIO_DE_FACEBOOK" rel="me" data-goatcounter-click="facebook"><svg class="icon"><use href="#i-facebook"/></svg><span class="label"><strong>Facebook</strong></span></a>
+      <button class="more" type="button" data-share="https://www.facebook.com/TU_USUARIO_DE_FACEBOOK" data-title="Facebook de TU_USUARIO" aria-label="Compartir Facebook"><svg class="icon"><use href="#i-dots"/></svg></button>
+    </div>
+  </nav>
+
+  <footer>© 2026 TU_USUARIO</footer>
+</main>
+
+<dialog id="qr" aria-labelledby="qr-title">
+  <h2 id="qr-title">Escanea y parcha</h2>
+  <p>Muéstrale este código a quien quiera tus redes.</p>
+  <img src="qr.png" alt="Código QR de TU_USUARIO.github.io" width="1024" height="1024" loading="lazy">
+  <div class="dialog-actions">
+    <a href="qr.png" download="TU_USUARIO-qr.png"><svg class="icon"><use href="#i-download"/></svg>Descargar</a>
+    <button type="button" id="close-qr"><svg class="icon"><use href="#i-x"/></svg>Cerrar</button>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+// Compartir: abre el menú de compartir del celular; en computador copia el enlace.
+const toast = document.querySelector('.toast');
+function notify(text) {
+  toast.textContent = text;
+  toast.classList.add('show');
+  clearTimeout(notify.t);
+  notify.t = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+document.querySelectorAll('[data-share]').forEach(btn => btn.addEventListener('click', async () => {
+  const url = btn.dataset.share, title = btn.dataset.title;
+  if (navigator.share) {
+    try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); notify('Enlace copiado'); }
+  catch { notify(url); }
+}));
+
+// La foto lanza un golpe al tocarla.
+const avatar = document.getElementById('avatar');
+avatar.addEventListener('click', () => {
+  avatar.classList.remove('punch');
+  void avatar.offsetWidth; // reinicia la animación si la tocan seguido
+  avatar.classList.add('punch');
+  if (navigator.vibrate) navigator.vibrate(30);
+});
+
+// Código QR.
+const qr = document.getElementById('qr');
+document.getElementById('open-qr').addEventListener('click', () => qr.showModal());
+document.getElementById('close-qr').addEventListener('click', () => qr.close());
+qr.addEventListener('click', e => { if (e.target === qr) qr.close(); });
+</script>
+<!-- Visitas y clics, sin cookies: https://www.goatcounter.com -->
+<script data-goatcounter="https://TU_USUARIO.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
