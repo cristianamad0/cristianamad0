@@ -29,7 +29,7 @@ Java · Spring Boot · PostgreSQL · Angular · TypeScript · Python · Git · J
 
 ### Contacto
 
-📧 amadocristianfarid@gmail.com · 🔗 [linktr.ee/cristianamad0](https://linktr.ee/cristianamad0)
+📧 amadocristianfarid@gmail.com · 🔗 [cristianamad0.github.io](https://cristianamad0.github.io)
 
 ---
 
