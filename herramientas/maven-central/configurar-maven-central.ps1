@@ -7,9 +7,17 @@
 #
 # Requisitos: GitHub CLI (winget install --id GitHub.cli)
 #             Gpg4win     (winget install --id GnuPG.Gpg4win)
-# Uso:        powershell -ExecutionPolicy Bypass -File .\configurar-maven-central.ps1
+# Uso, desde la carpeta de tu repo:
+#   powershell -ExecutionPolicy Bypass -File .\scripts\configurar-maven-central.ps1
+# Para varios repos a la vez:
+#   powershell -ExecutionPolicy Bypass -File .\scripts\configurar-maven-central.ps1 -Repos repo-uno,repo-dos
 #
-# Versión 4.1
+# Versión 5.0
+
+param(
+    [string[]]$Repos,
+    [string]$Owner
+)
 
 # Windows PowerShell 5.1 turns any message a program writes to stderr into an error,
 # so errors are not 'Stop' here: each step checks its own result, and the trap below
@@ -22,12 +30,9 @@ trap {
     Write-Host 'Corrige lo que dice arriba y vuelve a correr el script: lo que ya se haya guardado se reemplaza.'
     break
 }
-Write-Host 'configurar-maven-central v4.1' -ForegroundColor DarkGray
+Write-Host 'configurar-maven-central v5.0' -ForegroundColor DarkGray
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$owner = 'cristianamad0'
-$repos = @('timeslots', 'wompi-java', 'festivos-colombia', 'nit-colombia',
-           'valor-en-letras', 'recargos-colombia', 'divipola-colombia', 'cufe-colombia')
 $secretNames = @('MAVEN_CENTRAL_USERNAME', 'MAVEN_CENTRAL_PASSWORD', 'GPG_PRIVATE_KEY', 'GPG_PASSPHRASE')
 $utf8 = New-Object System.Text.UTF8Encoding $false
 
@@ -77,6 +82,17 @@ if ($LASTEXITCODE -ne 0) {
     & $gh auth login --web --git-protocol https
     if ($LASTEXITCODE -ne 0) { throw 'No se pudo iniciar sesión en GitHub.' }
 }
+$owner = if ($Owner) { $Owner } else { (& $gh api user --jq .login 2>$null | Out-String).Trim() }
+if (-not $owner) { throw 'No pude saber tu usuario de GitHub. Pásalo con -Owner tu-usuario.' }
+$repos = @($Repos | Where-Object { $_ })
+if ($repos.Count -eq 0) {
+    $here = (& $gh repo view --json name --jq .name 2>$null | Out-String).Trim()
+    $answer = Read-Host "Repo donde guardar los secrets (Enter para '$here')"
+    $repos = @(if ($answer) { $answer -split '[,\s]+' | Where-Object { $_ } } else { $here })
+}
+if ($repos.Count -eq 0 -or -not $repos[0]) { throw 'Dime en qué repo guardar los secrets: -Repos mi-libreria' }
+Write-Host "Cuenta: $owner   Repos: $($repos -join ', ')"
+$namespace = 'io.github.' + $owner.ToLower()
 
 # 2. Llave GPG: usa una existente o crea una nueva
 Write-Host "`n== Llave GPG" -ForegroundColor Cyan
@@ -94,9 +110,13 @@ $choice = Read-Host 'Número de la llave a usar (Enter para crear una nueva)'
 if ($choice) {
     $fpr = $keys[[int]$choice - 1].Fpr
 } else {
+    $defaultName = if (Get-Command git -ErrorAction SilentlyContinue) { (git config user.name 2>$null | Out-String).Trim() } else { '' }
+    $name = Read-Host "Tu nombre para la llave (Enter para '$defaultName')"
+    if (-not $name) { $name = $defaultName }
+    if (-not $name) { throw 'La llave necesita un nombre.' }
     $email = Read-Host 'Correo para la llave (el mismo de GitHub)'
     Write-Host 'Ahora gpg te pide una frase de paso en una ventanita. Usa solo letras, números y espacios, y anótala.'
-    & $gpg --quick-generate-key "Cristian Amado <$email>" rsa4096 sign 3y
+    & $gpg --quick-generate-key "$name <$email>" rsa4096 sign 3y
     if ($LASTEXITCODE -ne 0) { throw 'No se pudo crear la llave.' }
     $fpr = ((& $gpg --list-secret-keys --with-colons -- $email) | Where-Object { $_ -like 'fpr:*' } |
             Select-Object -Last 1).Split(':')[9]
@@ -138,7 +158,7 @@ if (-not $user -or -not $pass) { throw 'Faltan el usuario o la contraseña del t
 $auth = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("${user}:${pass}"))
 try {
     Invoke-RestMethod -ErrorAction Stop -Headers @{ Authorization = "Bearer $auth" } `
-        -Uri 'https://central.sonatype.com/api/v1/publisher/published?namespace=io.github.cristianamad0&name=timeslots&version=0.1.0' | Out-Null
+        -Uri "https://central.sonatype.com/api/v1/publisher/published?namespace=$namespace&name=check&version=0.0.0" | Out-Null
     Write-Host 'Token de Sonatype: OK' -ForegroundColor Green
 } catch {
     $code = $null
@@ -168,4 +188,5 @@ try {
     if (Test-Path $tmp) { Remove-Item -Recurse -Force $tmp }
 }
 
-Write-Host "`nListo. Los 4 secrets están en los $($repos.Count) repos. Avísale a Claude para crear las versiones." -ForegroundColor Green
+Write-Host "`nListo. Los 4 secrets están en: $($repos -join ', ')." -ForegroundColor Green
+Write-Host 'Para publicar: pon la versión en pom.xml y crea el release, por ejemplo:  gh release create v0.1.0 --generate-notes'
