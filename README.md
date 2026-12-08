@@ -6,8 +6,8 @@ Estudiante de **Ingeniería de Sistemas** en la Universidad Santo Tomás (Villav
 
 | Proyecto | Qué hace |
 | --- | --- |
-| [prestaciones-colombia](https://github.com/cristianamad0/prestaciones-colombia) | Liquidación del contrato de trabajo: cesantías, intereses, prima, vacaciones e indemnización (art. 64 CST). |
-| [cufe-colombia](https://github.com/cristianamad0/cufe-colombia) | CUFE y CUDE de la facturación electrónica (DIAN, SHA-384), verificado con el ejemplo oficial. |
+| [prestaciones-colombia](https://github.com/cristianamad0/prestaciones-colombia) | Liquidación del contrato de trabajo (cesantías, intereses, prima, vacaciones e indemnización del art. 64 CST), aportes a la PILA y retención en la fuente por salarios. |
+| [cufe-colombia](https://github.com/cristianamad0/cufe-colombia) | CUFE y CUDE de la facturación electrónica, verificado con el ejemplo oficial de la DIAN, y CUNE de la nómina electrónica (SHA-384). |
 | [recargos-colombia](https://github.com/cristianamad0/recargos-colombia) | Horas extra y recargos nocturnos, dominicales y festivos con las reglas vigentes en cada fecha (Ley 2101 y Ley 2466). |
 | [festivos-colombia](https://github.com/cristianamad0/festivos-colombia) | Festivos de Colombia (incluido el de la Ley 2578 de 2026) y cálculo de días hábiles. |
 | [valor-en-letras](https://github.com/cristianamad0/valor-en-letras) | Números y pesos en letras con gramática de la RAE, también en estilo notarial (M/CTE). |
@@ -18,7 +18,7 @@ Estudiante de **Ingeniería de Sistemas** en la Universidad Santo Tomás (Villav
 
 Todas son para Java 17+, sin dependencias y con licencia MIT (los datos del DANE de divipola-colombia van con CC BY-SA 4.0). Los issues y pull requests son bienvenidos.
 
-**Para asistentes de IA:** [colombia-mcp](https://github.com/cristianamad0/colombia-mcp) es un servidor MCP que le da a Claude y a otros asistentes festivos, días hábiles, NIT, valores en letras, municipios, recargos, liquidaciones y el CUFE de Colombia, calculados en vez de adivinados.
+**Para asistentes de IA:** [colombia-mcp](https://github.com/cristianamad0/colombia-mcp) es un servidor MCP que le da a Claude y a otros asistentes festivos, días hábiles, NIT, valores en letras, municipios, recargos, liquidaciones, aportes a la PILA y el CUFE de Colombia, calculados en vez de adivinados.
 
 **Para publicar tu propia librería:** [plantilla-maven-central](https://github.com/cristianamad0/plantilla-maven-central) es una plantilla con todo lo necesario para llevar una librería de Java a Maven Central, con la guía en español.
 
@@ -36,4 +36,4 @@ Java · Spring Boot · PostgreSQL · Angular · TypeScript · Python · Git · J
 
 ---
 
-<sub>Computer Systems Engineering student from Colombia. I build dependency-free Java libraries for Colombian developers (e-invoicing CUFE, payroll settlements, labor surcharges, public holidays, amounts in words, DANE codes, NIT, Wompi payments, bookings) an MCP server that exposes them to AI assistants, and a template to publish Java libraries to Maven Central.</sub>
+<sub>Computer Systems Engineering student from Colombia. I build dependency-free Java libraries for Colombian developers (e-invoicing CUFE and e-payroll CUNE, payroll settlements and contributions, wage withholding tax, labor surcharges, public holidays, amounts in words, DANE codes, NIT, Wompi payments, bookings) an MCP server that exposes them to AI assistants, and a template to publish Java libraries to Maven Central.</sub>
