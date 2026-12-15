@@ -2,6 +2,12 @@
 
 Estudiante de **Ingeniería de Sistemas** en la Universidad Santo Tomás (Villavicencio, Colombia). Trabajo sobre todo con **Java y Spring Boot**, y publico librerías open source pensadas para quienes desarrollan en Colombia.
 
+### Cabrestero
+
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18016/badge)](https://www.bestpractices.dev/projects/18016) [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18016/baseline)](https://www.bestpractices.dev/projects/18016) [![REUSE status](https://api.reuse.software/badge/github.com/cristianamad0/cabrestero)](https://api.reuse.software/info/github.com/cristianamad0/cabrestero)
+
+[Cabrestero](https://github.com/cristianamad0/cabrestero) es un plugin de Claude Code en español, enfocado en seguridad y transparencia: sin telemetría, sin llamadas de red y con cada permiso documentado. Su primer módulo, el **Guardián**, revisa las acciones delicadas antes de que ocurran y te deja decidir. Cumple el nivel Passing de OpenSSF Best Practices y los niveles 1 y 2 de OpenSSF Baseline, y sus versiones salen firmadas.
+
 ### Librerías open source
 
 | Proyecto | Qué hace |
@@ -36,4 +42,4 @@ Java · Spring Boot · PostgreSQL · Angular · TypeScript · Python · Git · J
 
 ---
 
-<sub>Computer Systems Engineering student from Colombia. I build dependency-free Java libraries for Colombian developers (e-invoicing CUFE and e-payroll CUNE, payroll settlements and contributions, wage withholding tax, labor surcharges, public holidays, amounts in words, DANE codes, NIT, Wompi payments, bookings) an MCP server that exposes them to AI assistants, and a template to publish Java libraries to Maven Central.</sub>
+<sub>Computer Systems Engineering student from Colombia. I build dependency-free Java libraries for Colombian developers (e-invoicing CUFE and e-payroll CUNE, payroll settlements and contributions, wage withholding tax, labor surcharges, public holidays, amounts in words, DANE codes, NIT, Wompi payments, bookings) an MCP server that exposes them to AI assistants, a template to publish Java libraries to Maven Central, and Cabrestero, a security-focused Claude Code plugin that meets the OpenSSF Best Practices passing level.</sub>
